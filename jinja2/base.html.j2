@@ -40,6 +40,11 @@
     </h1>
   </header>
   <main class="ph0 bg-white cf">
+    {% if info_banner_content %}
+    <div id="info-banner" class="w-100 tc bg-washed-red">
+      <p class="ph3 ph5-ns pv3 b mv0 mh0 {{ info_banner_class }}">{{ info_banner_content }}</p>
+    </div>
+    {% endif %}
     {% block header %}
     <header class="fl w-100 ph3 ph5-ns entry-content lh-copy f4">
       {% if (heading or title) not in [None, default_title] and (heading or title) %}

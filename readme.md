@@ -138,3 +138,35 @@ Future development:
 coverage run pytest && coverage html
 python -m http.server -d htmlcov --bind 127.0.0.1 8001
 ```
+
+## Info Banner
+
+The site supports an info banner that appears at the top of every page, just below the header. It is controlled by two environment variables read in `findthatcharity/settings.py`:
+
+- `INFO_BANNER_CONTENT` — the text to display in the banner. If empty or unset, no banner is shown.
+- `INFO_BANNER_CLASS` — a [Tachyons](https://tachyons.io/) background class applied to the banner text (defaults to `bg-washed-red`).
+
+### Local development (`.env` file)
+
+Add the variables to your `.env` file in the project root:
+
+```
+INFO_BANNER_CONTENT="Info banner content goes here."
+INFO_BANNER_CLASS="bg-washed-red"
+```
+
+The banner will appear on the next page load. Remove or comment out `INFO_BANNER_CONTENT` to hide the banner.
+
+### Dokku (production)
+
+Set the config vars on the Dokku server:
+
+```bash
+dokku config:set ftc INFO_BANNER_CONTENT="Your message here" INFO_BANNER_CLASS="bg-washed-red"
+```
+
+To remove the banner, unset the content variable:
+
+```bash
+dokku config:unset ftc INFO_BANNER_CONTENT
+```

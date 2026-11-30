@@ -368,3 +368,5 @@ DEFAULT_USER_AGENT = os.environ.get(
     "FindThatCharityBot/1.0 (https://findthatcharity.uk; info@findthatcharity.uk)",
 )
 FTC_SHOW_POSTCODE = os.environ.get("FTC_SHOW_POSTCODE")
+INFO_BANNER_CONTENT = os.environ.get("INFO_BANNER_CONTENT", "")
+INFO_BANNER_CLASS = os.environ.get("INFO_BANNER_CLASS", "bg-washed-red")

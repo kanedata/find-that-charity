@@ -139,6 +139,8 @@ def environment(**options):
         {
             "static": static,
             "url": reverse,
+            "info_banner_content": settings.INFO_BANNER_CONTENT,
+            "info_banner_class": settings.INFO_BANNER_CLASS,
             "now": dt.datetime.now(),
             "get_orgtypes": get_orgtypes,
             "get_sources": get_sources,
