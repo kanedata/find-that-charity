@@ -179,8 +179,8 @@ wheels = [
 
 [[package]]
 name = "charity-django"
-version = "0.33.0"
-source = { git = "https://github.com/kanedata/charity-django.git?rev=v0.33.0#56e78c9b63dc23161f72a13c161c8410ca475c83" }
+version = "0.35.0"
+source = { git = "https://github.com/kanedata/charity-django.git?rev=v0.35.0#7b424e95ea11d3a1c25eb2832f1ac9c86e2492ca" }
 dependencies = [
     { name = "certifi" },
     { name = "chardet" },
@@ -767,7 +767,7 @@ requires-dist = [
     { name = "bcp-reader" },
     { name = "boto3" },
     { name = "certifi" },
-    { name = "charity-django", git = "https://github.com/kanedata/charity-django.git?rev=v0.33.0" },
+    { name = "charity-django", git = "https://github.com/kanedata/charity-django.git?rev=v0.35.0" },
     { name = "coverage" },
     { name = "dj-database-url" },
     { name = "django" },
