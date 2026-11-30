@@ -1,5 +1,6 @@
 from charity_django.companies.ch_api import COMPANY_CATEGORY_LOOKUP
-from charity_django.companies.models import SICCode
+from charity_django.companies.models import Company, SICCode
+from django.core.management.base import CommandError
 
 from ftc.management.commands._base_scraper import SQLRunner
 from ftc.models import Vocabulary, VocabularyEntries
@@ -164,6 +165,11 @@ class Command(SQLRunner):
         self.logger.info("saving sources")
         self.save_sources()
         self.logger.info("sources saved")
+
+        # Check whether any company records exist where `in_latest_update` is True.
+        # If there are none then fail with an error.
+        if not Company.objects.filter(in_latest_update=True).exists():
+            raise CommandError("No company records found in the latest update.")
 
         # Create organisation types
         self.logger.info("Creating or updating organisation types")

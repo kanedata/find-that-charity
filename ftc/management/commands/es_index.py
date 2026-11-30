@@ -3,6 +3,7 @@ import logging
 
 from django.conf import settings
 from django.core import management
+from django.core.management.base import CommandError
 
 from ftc.documents import OrganisationGroup
 from ftc.management.commands._base_scraper import BaseScraper
@@ -103,7 +104,7 @@ class Command(BaseScraper):
         self.logger.info("Indexing objects - done")
 
         if not result[0] or result[1]:
-            raise Exception("Organisations were not indexed")
+            raise CommandError("Organisations were not indexed")
 
         # alias the index to the proper name
         self.logger.info("Reset aliases")

@@ -2,7 +2,7 @@ import io
 
 from boto3 import session
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import connections
 
 from charity.views import export_to_sqlite, export_to_xlsx
@@ -65,7 +65,7 @@ class Command(BaseCommand):
 
         if len(areas) > 1:
             if "{geocode}" not in options["filename"]:
-                raise ValueError(
+                raise CommandError(
                     "Filename must contain {geocode} when exporting multiple areas"
                 )
 
@@ -81,7 +81,7 @@ class Command(BaseCommand):
                 filename += ".sqlite"
                 data = export_to_sqlite(options["geo_field"], area)
             else:
-                raise ValueError("Invalid filetype")
+                raise CommandError("Invalid filetype")
 
             if self.s3_client:
                 self.s3_client.upload_fileobj(

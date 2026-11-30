@@ -2,6 +2,8 @@ import csv
 import datetime as dt
 import io
 
+from django.core.management.base import CommandError
+
 from ftc.management.commands._base_scraper import CSVScraper
 from ftc.models import OrganisationLink, Source
 
@@ -85,5 +87,5 @@ class Command(CSVScraper):
                     )
                     record_count += 1
         if record_count == 0:
-            raise Exception("No records found")
+            raise CommandError("No records found")
         self.logger.info("{} records added [{}]".format(record_count, source["title"]))
