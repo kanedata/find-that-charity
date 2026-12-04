@@ -208,7 +208,11 @@ CACHES = {
 # Elasticsearch
 
 ELASTICSEARCH_DSL = {
-    "default": {"hosts": os.environ.get("ELASTICSEARCH_URL")},
+    "default": {
+        "hosts": os.environ.get("ELASTICSEARCH_URL"),
+        "verify_certs": not DEBUG,
+        "ssl_show_warn": not DEBUG,
+    },
 }
 
 # 360Giving datastore url

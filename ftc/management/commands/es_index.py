@@ -95,7 +95,9 @@ class Command(BaseScraper):
             )
         )
         qs = doc.get_indexing_queryset()
-        result = doc.update(qs, parallel=parallel, request_timeout=REQUEST_TIMEOUT)
+        result = doc.update(
+            qs, refresh=True, parallel=parallel, request_timeout=REQUEST_TIMEOUT
+        )
         self.scrape.items = result[0]
         self.scrape.results = {
             "records_indexed": result[0],
@@ -120,7 +122,7 @@ class Command(BaseScraper):
 
         # delete any previous indexes
         self.logger.info("Delete previous indices")
-        for index in es.indices.get("*"):
+        for index in es.indices.get(index="*"):
             if index != next_index and index.startswith(ALIAS):
                 es.indices.delete(index=index)
         self.logger.info("Delete previous indices - done")

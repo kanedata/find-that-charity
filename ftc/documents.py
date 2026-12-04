@@ -8,9 +8,9 @@ from django.utils.translation import gettext_lazy as _
 from django_elasticsearch_dsl import Document, fields
 from django_elasticsearch_dsl.registries import registry
 from django_elasticsearch_dsl.search import Search
+from elasticsearch.dsl import analyzer, token_filter
+from elasticsearch.dsl.connections import get_connection
 from elasticsearch.helpers import bulk
-from elasticsearch_dsl import analyzer, token_filter
-from elasticsearch_dsl.connections import get_connection
 
 from findthatcharity.utils import get_domain, normalise_name
 from ftc.models import Organisation, RelatedOrganisation

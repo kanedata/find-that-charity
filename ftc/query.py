@@ -6,7 +6,7 @@ from django.conf import settings
 from django.core.paginator import Paginator
 from django.db.models import Count, F, Func, Q
 from django.http import Http404
-from elasticsearch_dsl import A
+from elasticsearch.dsl import A
 
 from ftc.documents import DSEPaginator, OrganisationGroup
 from ftc.models import Organisation, OrganisationLocation, RelatedOrganisation
@@ -219,7 +219,7 @@ class OrganisationSearch:
             self.es_query["inline"]["query"]["function_score"]["query"]["bool"][
                 "filter"
             ] = filter_
-
+        print(self.es_query["inline"])
         q = (
             OrganisationGroup.search()
             .update_from_dict(self.es_query["inline"])
