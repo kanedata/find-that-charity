@@ -219,7 +219,6 @@ class OrganisationSearch:
             self.es_query["inline"]["query"]["function_score"]["query"]["bool"][
                 "filter"
             ] = filter_
-        print(self.es_query["inline"])
         q = (
             OrganisationGroup.search()
             .update_from_dict(self.es_query["inline"])
