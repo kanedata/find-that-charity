@@ -65,8 +65,6 @@ There are competing/complimentary products operating in this space:
 
 - **government registers of organisations** - these are the primary data sources for findthatcharity, and should be treated as the source of truth for these organisations. Findthatcharity merely collates and builds on top of this information (under the licensing terms used by the other registers, normally the [Open Government Licence](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)). An example might be the [Charity Commission register of charities](http://beta.charitycommission.gov.uk/) ([data download](http://data.charitycommission.gov.uk/)).
 - **[OpenCorporates](https://opencorporates.com/)** - aims to provide a record for every company in the world. Does include charities and other organisations covered by findthatcharity.
-- **[CharityBase](https://charitybase.uk/)** - focussing on registered charities, producing an API and front-end based on the Charity Commission register of charities.
-- **[CharityData](https://olib.uk/charity/html/)** - another site using the Charity Commission register of charities.
 - **[Org-ID register](http://org-id.guide/)** - a directory of possible org-id prefixes and registers of organisations to use.
 
 Findthatcharity's unique place in this ecosystem is based on a number of factors:

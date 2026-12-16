@@ -22,7 +22,7 @@ EXTERNAL_LINKS = {
             "https://register-of-charities.charitycommission.gov.uk/charity-details/?regId={}&subId=0",
             "Charity Commission England and Wales",
         ],
-        ["https://search.charitybase.uk/chc/{}", "CharityBase"],
+        # ["https://search.charitybase.uk/chc/{}", "CharityBase"],
         # ["http://opencharities.org/charities/{}", "OpenCharities"],
         ["https://givingisgreat.org/charitydetail/?regNo={}", "Giving is Great"],
         # [
