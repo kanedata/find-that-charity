@@ -89,6 +89,14 @@ class Grant(models.Model):
             else self.recipientIndividual_name,
         )
 
+    class Meta:
+        verbose_name = "Grant"
+        verbose_name_plural = "Grants"
+        indexes = [
+            models.Index(fields=["recipientOrganization_id", "awardDate"]),
+            models.Index(fields=["fundingOrganization_id", "awardDate"]),
+        ]
+
     @property
     def start_end(self):
         s = ""

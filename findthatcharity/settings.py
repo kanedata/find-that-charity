@@ -117,10 +117,12 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "enforce_host.EnforceHostMiddleware",
     "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.cache.UpdateCacheMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "debug_toolbar.middleware.DebugToolbarMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "django.middleware.cache.FetchFromCacheMiddleware",
     # "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
@@ -172,6 +174,8 @@ DATABASES = {
     "default": {
         **dj_database_url.config(
             env="DATABASE_ADMIN_URL",
+            conn_max_age=600,
+            conn_health_checks=True,
         ),
         "TEST": {
             **dj_database_url.config(
@@ -198,12 +202,20 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Caching in database
 
+REDIS_URL = os.environ.get("REDIS_URL")
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.db.DatabaseCache",
         "LOCATION": "findthatcharity_cache",
-    }
+    },
 }
+if REDIS_URL:
+    CACHES["default"] = {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+    }
+CACHE_MIDDLEWARE_SECONDS = int(os.environ.get("CACHE_MIDDLEWARE_SECONDS", 60 * 60 * 24))
+
 
 # Elasticsearch
 
