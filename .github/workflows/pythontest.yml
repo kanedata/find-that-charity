@@ -25,10 +25,16 @@ jobs:
           - 5433:5432
         # needed because the postgres container does not provide a healthcheck
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+      redis:
+        image: redis:8
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
 
     env:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/github_actions_data
       DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5433/github_actions_admin
+      REDIS_URL: redis://localhost:6379
       SECRET_KEY: 1234567890
 
     steps:
@@ -52,7 +58,12 @@ jobs:
         run: |
           uv run python manage.py migrate --database=data --noinput
           uv run python manage.py migrate --database=admin --noinput
-          uv run python manage.py collectstatic
+          uv run python manage.py collectstatic --noinput
+      - name: Wait for Redis
+        run: |
+          until redis-cli -h localhost -p 6379 ping; do
+            sleep 1
+          done
       - name: Test with django test
         run: |
           uv run pytest
