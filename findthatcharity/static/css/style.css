@@ -445,3 +445,8 @@ body {
     height: auto;
     font-size: 1rem;
 }
+
+#act {
+    display: none !important;
+    cursor: none !important;
+}

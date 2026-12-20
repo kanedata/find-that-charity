@@ -52,3 +52,6 @@ Disallow: /
 
 User-agent: *
 Disallow: /*.csv$
+
+User-agent: *
+Disallow: /ambridge-community-theatre
