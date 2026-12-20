@@ -113,7 +113,6 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
-    "django.middleware.cache.UpdateCacheMiddleware",
     "findthatcharity.middleware.XCLacksMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "enforce_host.EnforceHostMiddleware",
@@ -127,8 +126,13 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "findthatcharity.middleware.FTCLoggingMiddleware",
-    "django.middleware.cache.FetchFromCacheMiddleware",
 ]
+if not DEBUG:
+    MIDDLEWARE = (
+        ["django.middleware.cache.UpdateCacheMiddleware"]
+        + MIDDLEWARE
+        + ["django.middleware.cache.FetchFromCacheMiddleware"]
+    )
 
 ROOT_URLCONF = "findthatcharity.urls"
 
