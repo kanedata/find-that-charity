@@ -214,7 +214,12 @@ if REDIS_URL:
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
         "LOCATION": REDIS_URL,
     }
-CACHE_MIDDLEWARE_SECONDS = int(os.environ.get("CACHE_MIDDLEWARE_SECONDS", 60 * 60 * 24))
+if DEBUG:
+    CACHE_MIDDLEWARE_SECONDS = 0
+else:
+    CACHE_MIDDLEWARE_SECONDS = int(
+        os.environ.get("CACHE_MIDDLEWARE_SECONDS", 60 * 60 * 24)
+    )
 
 
 # Elasticsearch
