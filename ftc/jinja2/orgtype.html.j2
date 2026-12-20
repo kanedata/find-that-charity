@@ -69,11 +69,18 @@
         </div>
         <div class="fl w-100 w-30-l pa2">
             {% if download_url %}
-            <a class="mb1 tr w-100 db b link dark-blue underline-hover" href="{{ download_url }}">Download as CSV</a>
+            <button type="submit"
+                class="mb1 tr w-100 db b link dark-blue underline-hover bg-transparent bn pa0 ma0 pointer"
+                form="download-csv">
+                Download as CSV
+            </button>
             {% include 'components/about_this_download.html.j2' %}
             {% endif %}
             {% include 'components/search_facets.html.j2' %}
         </div>
     </form>
+    {% if download_url %}
+    <form action="{{ download_url }}" method="get" id="download-csv"></form>
+    {% endif %}
 </main>
 {% endblock %}
