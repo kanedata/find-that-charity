@@ -80,7 +80,11 @@
         </div>
     </form>
     {% if download_url %}
-    <form action="{{ download_url }}" method="get" id="download-csv"></form>
+    <form action="{{ download_url }}" method="get" id="download-csv">
+        {% for key, value in download_params.items() %}
+        <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
+    </form>
     {% endif %}
 </main>
 {% endblock %}

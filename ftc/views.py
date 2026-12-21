@@ -6,7 +6,7 @@ from charity_django.companies.models import Company
 from django.conf import settings
 from django.core.cache import cache
 from django.db.models import CharField, Value
-from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.clickjacking import xframe_options_exempt
@@ -30,7 +30,7 @@ from other_data.models.tscc import CIC
 
 
 # site homepage
-def index(request):
+def index(request: HttpRequest):
     if "q" in request.GET:
         return orgid_type(request, filetype=request.GET.get("filetype", "html"))
 
@@ -70,13 +70,19 @@ def index(request):
     return render(request, "index.html.j2", context)
 
 
-def about(request):
+def about(request: HttpRequest):
     context = {}
     return render(request, "about.html.j2", context)
 
 
 @xframe_options_exempt
-def get_org_by_id(request, org_id, filetype="html", preview=False, as_charity=False):
+def get_org_by_id(
+    request: HttpRequest,
+    org_id: str,
+    filetype: str = "html",
+    preview: bool = False,
+    as_charity: bool = False,
+):
     org = get_organisation(org_id)
     charity = Charity.objects.filter(id=org_id).first()
 
@@ -174,12 +180,12 @@ def get_org_by_id(request, org_id, filetype="html", preview=False, as_charity=Fa
 
 
 @xframe_options_exempt
-def get_orgid_canon(request, org_id):
+def get_orgid_canon(request: HttpRequest, org_id: str):
     related_orgs = get_linked_organisations(org_id)
     return JsonResponse(related_orgs.to_json(request=request))
 
 
-def get_random_org(request):
+def get_random_org(request: HttpRequest):
     """Get a random charity record"""
     # filetype = request.GET.get("filetype", "html")
     active = request.GET.get("active", False)
@@ -202,27 +208,35 @@ class Echo:
         return value
 
 
-def orgid_type(request, orgtype=None, source=None, filetype="html"):
+def orgid_type(
+    request: HttpRequest,
+    orgtype: str | None = None,
+    source: str | None = None,
+    filetype: str = "html",
+):
     base_query = None
-    download_url = request.build_absolute_uri() + "&filetype=csv"
+    download_params = request.GET.copy()
+    if "page" in download_params:
+        download_params.pop("page")
+    download_params["filetype"] = "csv"
+
+    download_url = request.build_absolute_uri(request.path)
     s = OrganisationSearch()
 
     if orgtype:
         base_query = get_object_or_404(OrganisationType, slug=orgtype)
         s.set_criteria(base_orgtype=orgtype)
-        download_url = (
+        download_url = request.build_absolute_uri(
             reverse("orgid_type_download", kwargs={"orgtype": orgtype})
-            + "?"
-            + request.GET.urlencode()
         )
+        download_params.pop("filetype", None)
     elif source:
         base_query = get_object_or_404(Source, id=source)
         s.set_criteria(source=source)
-        download_url = (
+        download_url = request.build_absolute_uri(
             reverse("orgid_source_download", kwargs={"source": source})
-            + "?"
-            + request.GET.urlencode()
         )
+        download_params.pop("filetype", None)
 
     # add additional criteria from the get params
     s.set_criteria_from_request(request)
@@ -295,6 +309,7 @@ def orgid_type(request, orgtype=None, source=None, filetype="html"):
             "res": page_obj,
             "base_query": base_query,
             "download_url": download_url,
+            "download_params": download_params,
             "search": s,
         },
     )
