@@ -218,7 +218,7 @@ if REDIS_URL:
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
         "LOCATION": REDIS_URL,
     }
-if DEBUG:
+if DEBUG and not REDIS_URL:
     CACHE_MIDDLEWARE_SECONDS = 0
 else:
     CACHE_MIDDLEWARE_SECONDS = int(
