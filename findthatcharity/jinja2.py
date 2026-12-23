@@ -132,6 +132,10 @@ def get_geoname(code):
         return code
 
 
+def get_queries():
+    return {alias: connections[alias].queries for alias in connections}
+
+
 def environment(**options):
     env = Environment(**options)
 
@@ -146,6 +150,7 @@ def environment(**options):
             "get_sources": get_sources,
             "get_orgidschemes": get_orgidschemes,
             "get_locations": get_locations,
+            "get_queries": get_queries,
             "url_replace": url_replace,
             "url_remove": url_remove,
             "debug": settings.DEBUG,

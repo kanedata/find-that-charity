@@ -106,6 +106,14 @@
           <a href="https://github.com/kanedata/find-that-charity/blob/main/LICENSE" target="_blank"
             class="link yellow underline-hover">MIT License</a>]
         </div>
+        <div class="mv2 pa0 dn">
+          {% set queries = get_queries() %}
+          <ul>
+            {% for alias, conn_queries in queries.items() %}
+            <li><strong>{{ alias }}</strong>: {{ conn_queries|length }}</li>
+            {% endfor %}
+          </ul>
+        </div>
         <p class="mv2 pa0">© 2017 - {{now.year}} <a href="https://dkane.net/" class="link yellow underline-hover">Kane
             Data
             Limited</a></p>
@@ -122,6 +130,9 @@
   <script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
   <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt=""
       referrerpolicy="no-referrer-when-downgrade" /></noscript>
+  <!-- Query debug
+  {{ queries|tojson }}
+  -->
 </body>
 
 </html>
