@@ -292,6 +292,15 @@ def orgid_type(
     page_number = request.GET.get("page")
     try:
         page_obj = s.paginator.get_page(page_number)
+        if settings.MAX_PAGE_NUMBER and (page_obj.number > settings.MAX_PAGE_NUMBER):
+            return render(
+                request,
+                "error.html.j2",
+                {
+                    "message": "Results not available, please try another search",
+                },
+                status=501,
+            )
     except RequestError:
         return render(
             request,

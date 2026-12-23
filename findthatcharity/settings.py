@@ -397,3 +397,4 @@ DEFAULT_USER_AGENT = os.environ.get(
 FTC_SHOW_POSTCODE = os.environ.get("FTC_SHOW_POSTCODE")
 INFO_BANNER_CONTENT = os.environ.get("INFO_BANNER_CONTENT", "")
 INFO_BANNER_CLASS = os.environ.get("INFO_BANNER_CLASS", "bg-washed-red")
+MAX_PAGE_NUMBER = int(os.environ.get("MAX_PAGE_NUMBER", 10))
