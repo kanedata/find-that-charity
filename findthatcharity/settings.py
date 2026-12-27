@@ -129,7 +129,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "findthatcharity.middleware.FTCLoggingMiddleware",
+    # "findthatcharity.middleware.FTCLoggingMiddleware",
 ]
 if not DEBUG:
     MIDDLEWARE = (
