@@ -1,7 +1,7 @@
 {
   "formation": {
     "web": {
-      "quantity": 16
+      "quantity": 8
     }
   },
   "cron": [
