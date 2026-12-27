@@ -41,7 +41,7 @@ if os.environ.get("SENTRY_DSN") and not DEBUG:
         send_default_pii=True,
         # Set profile_session_sample_rate to 1.0 to profile 100%
         # of profile sessions.
-        profile_session_sample_rate=0.1,
+        profile_session_sample_rate=0.5,
         profile_lifecycle="trace",
     )
 
