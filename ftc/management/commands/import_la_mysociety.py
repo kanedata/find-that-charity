@@ -93,10 +93,13 @@ class Command(CSVScraper):
 
     def get_alternate_names(self, record):
         official_name = record.get("official-name")
+        alt_names = record.get("alt-names-pipe-separated", "")
+        if alt_names is None:
+            alt_names = ""
         names = [
             official_name,
             record.get("nice-name") + " Council",
-        ] + re.split(r",(?![ ])", record.get("alt-names", ""))
+        ] + re.split(r"\|", alt_names)
         names = [n.strip() for n in names if n.strip()]
         if "City of London Corporation" in names:
             return [
