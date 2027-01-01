@@ -1,4 +1,7 @@
 from django.http import Http404
+from unittest.mock import patch
+
+from ftc.models import Organisation
 
 from ftc.query import OrganisationSearch, get_linked_organisations, get_organisation
 from ftc.tests import TestCase
@@ -11,6 +14,15 @@ class QueryTests(TestCase):
 
     def test_get_organisations(self):
         org = get_organisation("GB-CHC-5")
+        self.assertEqual(org.name, "Test organisation 2")
+
+    def test_get_organisation_multiple_objects_falls_back_to_related_ids(self):
+        with patch(
+            "ftc.query.Organisation.objects.get",
+            side_effect=Organisation.MultipleObjectsReturned,
+        ):
+            org = get_organisation("GB-CHC-5")
+
         self.assertEqual(org.name, "Test organisation 2")
 
     def test_get_organisation_404(self):
