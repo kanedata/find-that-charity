@@ -1,5 +1,6 @@
-from django.http import Http404
 from unittest.mock import patch
+
+from django.http import Http404
 
 from ftc.models import Organisation
 
