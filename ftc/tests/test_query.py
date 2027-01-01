@@ -38,3 +38,7 @@ class QueryTests(TestCase):
     def test_organisation_search_set_criteria(self):
         s = OrganisationSearch()
         self.assertIsNone(s.term)
+
+    def test_organisation_search_sets_postcode_criteria(self):
+        s = OrganisationSearch(postcode="SW1A 1AA")
+        self.assertEqual(s.postcode, "SW1A 1AA")
