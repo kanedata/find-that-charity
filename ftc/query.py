@@ -131,7 +131,7 @@ class OrganisationSearch:
         if isinstance(domain, str):
             self.domain = domain
 
-        if isinstance(domain, str):
+        if isinstance(postcode, str):
             self.postcode = postcode
 
     def set_criteria_from_request(self, request):
